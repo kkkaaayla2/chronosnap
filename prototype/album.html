@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronosnap — Album</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { chronosnap: '#F4845F' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+    .album-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .album-grid img { aspect-ratio: 1; object-fit: cover; width: 100%; display: block; cursor: pointer; transition: opacity 0.15s; }
+    .album-grid img:active { opacity: 0.7; }
+    .album-grid .cell { position: relative; }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-200 flex items-center justify-center p-4 antialiased">
+  <div class="relative w-[375px] h-[812px] bg-neutral-950 shadow-2xl overflow-hidden rounded-[2rem] ring-1 ring-black/10 flex flex-col">
+
+    <!-- Large preview area (top, dark — no photo selected) -->
+    <div class="shrink-0 h-[190px] bg-neutral-950 flex items-center justify-center">
+      <div class="text-neutral-700 text-sm font-medium select-none"></div>
+    </div>
+
+    <!-- Album header bar -->
+    <div class="shrink-0 flex items-center justify-between px-4 py-3 bg-neutral-800/95">
+      <h1 class="text-[17px] font-bold text-white tracking-tight">Album</h1>
+      <button type="button" class="w-8 h-8 flex items-center justify-center rounded-full text-neutral-400 hover:text-white transition-colors" aria-label="Close album">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M15 9l-6 6M9 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Photo grid (scrollable) -->
+    <div class="flex-1 min-h-0 overflow-y-auto bg-white">
+      <div class="album-grid">
+        <!-- Row 1 -->
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1472120435266-95a3f747eb42?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+
+        <!-- Row 2 -->
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1414609245224-afa02bfb3fda?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+
+        <!-- Row 3 -->
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+
+        <!-- Row 4 -->
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1470770841497-7b3200c47e4f?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+
+        <!-- Row 5 -->
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1682695797221-8164ff1fafc9?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+
+        <!-- Row 6 -->
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1503803548695-c2a7b4a5b875?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+
+        <!-- Row 7 -->
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1540206395-68808572332f?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+        <div class="cell">
+          <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=200&h=200&fit=crop" alt="" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom navigation -->
+    <nav class="shrink-0 h-[56px] bg-white border-t border-neutral-200/90 flex items-stretch text-[11px] font-medium" aria-label="Main navigation">
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-chronosnap relative">
+        <i class="fa-solid fa-camera text-[18px]" aria-hidden="true"></i>
+        <span>Capture</span>
+        <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-chronosnap" aria-hidden="true"></span>
+      </a>
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500">
+        <i class="fa-regular fa-calendar text-[18px]" aria-hidden="true"></i>
+        <span>Calendar</span>
+      </a>
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500">
+        <i class="fa-regular fa-user text-[18px]" aria-hidden="true"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

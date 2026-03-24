@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronosnap — Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { chronosnap: '#F4845F' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; justify-items: center; }
+    .cp { position: relative; width: 42px; height: 42px; }
+    .cp img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .cp b { position: absolute; bottom: -2px; right: -2px; min-width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 9px; font-weight: 700; background: #fff; color: #374151; box-shadow: 0 0.5px 2px rgba(0,0,0,0.15); line-height: 1; padding: 0 2px; }
+    .cp.today { box-shadow: 0 0 0 2.5px #818cf8; border-radius: 50%; }
+    .cp.today b { background: #818cf8; color: #fff; }
+    .ce { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #9ca3af; font-weight: 500; }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-200 flex items-center justify-center p-4 antialiased">
+  <div class="relative w-[375px] h-[812px] bg-white shadow-2xl overflow-hidden rounded-[2rem] ring-1 ring-black/10 flex flex-col">
+    <!-- Status bar -->
+    <header class="shrink-0 h-11 px-4 flex items-end justify-between pb-1.5 bg-white text-neutral-900 select-none">
+      <span class="text-[15px] font-semibold tracking-tight">9:41</span>
+      <div class="flex items-center gap-1 text-[12px] text-neutral-800">
+        <i class="fa-solid fa-signal text-[11px]"></i>
+        <i class="fa-solid fa-wifi text-[11px]"></i>
+        <span class="flex items-center gap-0.5 ml-0.5 text-[11px] font-semibold">100% <i class="fa-solid fa-battery-full text-[14px]"></i></span>
+      </div>
+    </header>
+
+    <!-- Scrollable main -->
+    <main class="flex-1 min-h-0 overflow-y-auto bg-neutral-50">
+      <div class="px-4 pt-3 pb-2">
+        <!-- Search -->
+        <div class="rounded-full bg-white border border-neutral-200/90 shadow-sm px-4 py-2.5 flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass text-[13px] text-neutral-400"></i>
+          <input type="search" readonly class="flex-1 min-w-0 bg-transparent text-[13px] text-neutral-500 placeholder:text-neutral-400 outline-none cursor-default" placeholder="Search by date, emotion, or place..." aria-label="Search" />
+        </div>
+        <!-- Filter tabs -->
+        <div class="flex gap-2 mt-3">
+          <button type="button" class="px-4 py-1.5 rounded-full text-[13px] font-semibold bg-chronosnap text-white shadow-sm shadow-chronosnap/25">All</button>
+          <button type="button" class="px-4 py-1.5 rounded-full text-[13px] font-medium text-neutral-600 bg-white border border-neutral-200">Emotion</button>
+          <button type="button" class="px-4 py-1.5 rounded-full text-[13px] font-medium text-neutral-600 bg-white border border-neutral-200">Place</button>
+        </div>
+      </div>
+
+      <!-- ==================== August 2025 ==================== -->
+      <section class="px-4 pb-4">
+        <div class="flex items-center justify-between mb-3">
+          <button type="button" class="w-9 h-9 flex items-center justify-center text-chronosnap rounded-full hover:bg-chronosnap/10"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+          <h2 class="text-[17px] font-bold text-neutral-900">August 2025 <span class="text-neutral-400 text-[13px]">▾</span></h2>
+          <button type="button" class="w-9 h-9 flex items-center justify-center text-chronosnap rounded-full hover:bg-chronosnap/10"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+        </div>
+        <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="cal-grid">
+          <!-- Row 1: blanks(Mon-Thu) + 1(Fri) 2(Sat) 3(Sun) -->
+          <div></div><div></div><div></div><div></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="" loading="lazy"/><b>1</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1470770841497-7b3200c47e4f?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>2</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>3</b></div>
+          <!-- Row 2: 4-10 -->
+          <div class="cp"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>4</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>5</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1472120435266-95a3f747eb42?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>6</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>7</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>8</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>9</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1414609245224-afa02bfb3fda?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>10</b></div>
+          <!-- Row 3: 11-17 -->
+          <div class="ce">11</div>
+          <div class="ce">12</div>
+          <div class="ce">13</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>14</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1540206395-68808572332f?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>15</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>16</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>17</b></div>
+          <!-- Row 4: 18-24 -->
+          <div class="cp"><img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>18</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>19</b></div>
+          <div class="ce">20</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>21</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1503803548695-c2a7b4a5b875?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>22</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>23</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>24</b></div>
+          <!-- Row 5: 25-31 -->
+          <div class="cp"><img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>25</b></div>
+          <div class="ce">26</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>27</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>28</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>29</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>30</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>31</b></div>
+        </div>
+      </section>
+
+      <!-- ==================== September 2025 ==================== -->
+      <section class="px-4 pb-6 border-t border-neutral-200/80 pt-5">
+        <div class="flex items-center justify-between mb-3">
+          <button type="button" class="w-9 h-9 flex items-center justify-center text-chronosnap rounded-full hover:bg-chronosnap/10"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+          <h2 class="text-[17px] font-bold text-neutral-900">September 2025 <span class="text-neutral-400 text-[13px]">▾</span></h2>
+          <button type="button" class="w-9 h-9 flex items-center justify-center text-chronosnap rounded-full hover:bg-chronosnap/10"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+        </div>
+        <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-neutral-400 uppercase tracking-wide mb-2">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="cal-grid">
+          <!-- Row 1: 1(Mon)-7(Sun) -->
+          <div class="cp"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>1</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>2</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>3</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>4</b></div>
+          <div class="ce">5</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>6</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1682695797221-8164ff1fafc9?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>7</b></div>
+          <!-- Row 2: 8-14 -->
+          <div class="cp"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="" loading="lazy"/><b>8</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1470770841497-7b3200c47e4f?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>9</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>10</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>11</b></div>
+          <div class="ce">12</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>13</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1540206395-68808572332f?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>14</b></div>
+          <!-- Row 3: 15-21 -->
+          <div class="ce">15</div>
+          <div class="ce">16</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>17</b></div>
+          <div class="ce">18</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>19</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>20</b></div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>21</b></div>
+          <!-- Row 4: 22-28 -->
+          <div class="cp"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>22</b></div>
+          <div class="ce">23</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>24</b></div>
+          <div class="ce">25</div>
+          <div class="ce">26</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>27</b></div>
+          <div class="ce">28</div>
+          <!-- Row 5: 29-30 -->
+          <div class="ce">29</div>
+          <div class="cp"><img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=80&h=80&fit=crop" alt="" loading="lazy"/><b>30</b></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab bar -->
+    <nav class="shrink-0 h-[56px] bg-white border-t border-neutral-200/90 flex items-stretch text-[11px] font-medium" aria-label="Main navigation">
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500">
+        <i class="fa-solid fa-camera text-[18px]" aria-hidden="true"></i>
+        <span>Capture</span>
+      </a>
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-chronosnap relative">
+        <i class="fa-regular fa-calendar text-[18px]" aria-hidden="true"></i>
+        <span>Calendar</span>
+        <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-chronosnap" aria-hidden="true"></span>
+      </a>
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500">
+        <i class="fa-regular fa-user text-[18px]" aria-hidden="true"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

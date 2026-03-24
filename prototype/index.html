@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronosnap — 原型设计总览</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            chronosnap: '#F4845F',
+            'cs-light': '#FFF8F0',
+            'cs-orange': '#FF8C42',
+            'cs-gradient-start': '#FFB347',
+            'cs-gradient-end': '#FF6B35',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .phone-frame {
+      width: 200px;
+      height: 410px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow:
+        0 4px 20px -4px rgba(0,0,0,0.08),
+        0 12px 40px -8px rgba(0,0,0,0.06);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      position: relative;
+      background: #e5e5e5;
+    }
+    .phone-frame:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow:
+        0 8px 30px -4px rgba(244,132,95,0.15),
+        0 20px 50px -8px rgba(0,0,0,0.1);
+    }
+    .phone-frame iframe {
+      width: 430px;
+      height: 880px;
+      border: none;
+      transform: scale(0.465);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .phone-frame:hover iframe {
+      pointer-events: auto;
+    }
+    .screen-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen-card:hover {
+      transform: translateY(-2px);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeInUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-orange-50/30">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #FFB347, #FF6B35);">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <circle cx="12" cy="13" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-slate-900 tracking-tight">Chronosnap</h1>
+            <p class="text-[11px] text-slate-400 font-medium -mt-0.5">Prototype Overview</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-400 hidden sm:block">16 Screens</span>
+          <span class="h-4 w-px bg-slate-200 hidden sm:block"></span>
+          <span class="text-xs text-slate-400 hidden sm:block">iPhone 16 Pro Max</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold text-chronosnap bg-orange-50 ring-1 ring-orange-100">
+            v1.0
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+
+    <!-- Hero section -->
+    <div class="text-center mb-14 animate-in" style="animation-delay: 0.1s;">
+      <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Chronosnap 原型设计
+      </h2>
+      <p class="mt-3 text-base text-slate-500 max-w-lg mx-auto leading-relaxed">
+        将瞬间变为回忆，用故事和情感点缀每一张照片。
+      </p>
+    </div>
+
+    <!-- Section 1: Onboarding Flow -->
+    <section class="mb-16">
+      <div class="flex items-center gap-3 mb-8 animate-in" style="animation-delay: 0.2s;">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-100 text-chronosnap font-bold text-sm">1</div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">启动与登录</h3>
+          <p class="text-sm text-slate-400">Onboarding & Authentication</p>
+        </div>
+        <div class="flex-1 h-px bg-gradient-to-r from-slate-200 to-transparent ml-4"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
+        <!-- Landing -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.25s;">
+          <div class="phone-frame">
+            <iframe src="landing.html" title="Landing Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">欢迎页</p>
+            <p class="text-xs text-slate-400 mt-0.5">Landing Screen</p>
+          </div>
+        </div>
+        <!-- Sign In -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.3s;">
+          <div class="phone-frame">
+
+            <iframe src="signin.html" title="Sign In Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">登录页</p>
+            <p class="text-xs text-slate-400 mt-0.5">Sign In Screen</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Core Capture Flow -->
+    <section class="mb-16">
+      <div class="flex items-center gap-3 mb-8 animate-in" style="animation-delay: 0.35s;">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-100 text-chronosnap font-bold text-sm">2</div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">拍摄与编辑</h3>
+          <p class="text-sm text-slate-400">Capture & Edit Memory</p>
+        </div>
+        <div class="flex-1 h-px bg-gradient-to-r from-slate-200 to-transparent ml-4"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
+        <!-- Camera -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.4s;">
+          <div class="phone-frame">
+
+            <iframe src="camera.html" title="Camera Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">拍摄页</p>
+            <p class="text-xs text-slate-400 mt-0.5">Camera Screen</p>
+          </div>
+        </div>
+        <!-- Album -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.43s;">
+          <div class="phone-frame">
+            <iframe src="album.html" title="Album Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">相册选择</p>
+            <p class="text-xs text-slate-400 mt-0.5">Album Picker</p>
+          </div>
+        </div>
+        <!-- AI Generating -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.47s;">
+          <div class="phone-frame">
+            <iframe src="edit-ai-generating.html" title="AI Generating Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">AI 生成中</p>
+            <p class="text-xs text-slate-400 mt-0.5">AI Generating</p>
+          </div>
+        </div>
+        <!-- Edit Frame -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.51s;">
+          <div class="phone-frame">
+            <iframe src="edit-frame.html" title="Edit Frame Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">相框编辑</p>
+            <p class="text-xs text-slate-400 mt-0.5">Edit Frame</p>
+          </div>
+        </div>
+        <!-- AI Result -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.53s;">
+          <div class="phone-frame">
+            <iframe src="edit-ai-result.html" title="AI Result Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">AI 结果编辑</p>
+            <p class="text-xs text-slate-400 mt-0.5">AI Result & Edit</p>
+          </div>
+        </div>
+        <!-- Edit Voice (ready) -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.55s;">
+          <div class="phone-frame">
+            <iframe src="edit-voice.html" title="Edit Voice Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">语音待录制</p>
+            <p class="text-xs text-slate-400 mt-0.5">Voice Ready</p>
+          </div>
+        </div>
+        <!-- Voice Recording -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.57s;">
+          <div class="phone-frame">
+            <iframe src="edit-voice-recording.html" title="Voice Recording Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">录音中</p>
+            <p class="text-xs text-slate-400 mt-0.5">Recording</p>
+          </div>
+        </div>
+        <!-- Voice Playback -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.59s;">
+          <div class="phone-frame">
+            <iframe src="edit-voice-playback.html" title="Voice Playback Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">录音回放</p>
+            <p class="text-xs text-slate-400 mt-0.5">Playback</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 3: Save & Browse -->
+    <section class="mb-16">
+      <div class="flex items-center gap-3 mb-8 animate-in" style="animation-delay: 0.55s;">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-100 text-chronosnap font-bold text-sm">3</div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">保存与管理</h3>
+          <p class="text-sm text-slate-400">Save & Browse</p>
+        </div>
+        <div class="flex-1 h-px bg-gradient-to-r from-slate-200 to-transparent ml-4"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
+        <!-- Success -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.6s;">
+          <div class="phone-frame">
+            <iframe src="success.html" title="Success Modal Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">保存成功</p>
+            <p class="text-xs text-slate-400 mt-0.5">Success Modal</p>
+          </div>
+        </div>
+        <!-- Calendar -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.65s;">
+          <div class="phone-frame">
+            <iframe src="calendar.html" title="Calendar Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">日历页</p>
+            <p class="text-xs text-slate-400 mt-0.5">Calendar</p>
+          </div>
+        </div>
+        <!-- Calendar Place Filter 2 -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.68s;">
+          <div class="phone-frame">
+            <iframe src="calendar-place-filter-2.html" title="Calendar Place Filter" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">地点筛选</p>
+            <p class="text-xs text-slate-400 mt-0.5">Place Filter</p>
+          </div>
+        </div>
+        <!-- Calendar Place Filter 1 -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.71s;">
+          <div class="phone-frame">
+            <iframe src="calendar-place-filter-1.html" title="Calendar Place Selected" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">地点已选</p>
+            <p class="text-xs text-slate-400 mt-0.5">Place Selected</p>
+          </div>
+        </div>
+        <!-- Story Detail -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.7s;">
+          <div class="phone-frame">
+            <iframe src="story-detail.html" title="Story Detail Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">故事详情</p>
+            <p class="text-xs text-slate-400 mt-0.5">Story Detail</p>
+          </div>
+        </div>
+        <!-- Profile -->
+        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.75s;">
+          <div class="phone-frame">
+            <iframe src="profile.html" title="Profile Screen" loading="lazy"></iframe>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">个人中心</p>
+            <p class="text-xs text-slate-400 mt-0.5">Profile</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-12 pt-8 border-t border-slate-100 text-center">
+      <p class="text-sm text-slate-400">
+        Chronosnap Prototype &middot; Designed in Figma &middot; Built with HTML + Tailwind CSS
+      </p>
+      <p class="text-xs text-slate-300 mt-2">iPhone 16 Pro Max (375 &times; 812pt) &middot; 16 Screens</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-in').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronosnap — Voice Playback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { chronosnap: '#F4845F' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+    .waveform-bar {
+      display: inline-block;
+      width: 2px;
+      border-radius: 1px;
+      background: #F4845F;
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-200 flex items-center justify-center p-4 antialiased">
+  <div class="relative w-[375px] h-[812px] bg-white shadow-2xl overflow-hidden rounded-[2rem] ring-1 ring-black/10 flex flex-col">
+
+    <!-- Status bar -->
+    <header class="shrink-0 h-11 px-4 flex items-end justify-between pb-1.5 bg-white text-neutral-900 select-none">
+      <span class="text-[15px] font-semibold tracking-tight">9:41</span>
+      <div class="flex items-center gap-1 text-[12px] text-neutral-800">
+        <i class="fa-solid fa-signal text-[11px]"></i>
+        <i class="fa-solid fa-wifi text-[11px]"></i>
+        <span class="flex items-center gap-0.5 ml-0.5 text-[11px] font-semibold">100% <i class="fa-solid fa-battery-full text-[14px]"></i></span>
+      </div>
+    </header>
+
+    <!-- Top bar -->
+    <div class="relative shrink-0 h-12 px-3 flex items-center justify-between border-b border-neutral-100">
+      <button type="button" class="w-10 h-10 flex items-center justify-start text-chronosnap"><i class="fa-solid fa-chevron-left text-lg"></i></button>
+      <h1 class="absolute left-1/2 -translate-x-1/2 text-[17px] font-bold text-neutral-900">Edit Memory</h1>
+      <button type="button" class="text-[16px] font-semibold text-chronosnap px-2 py-1">Save</button>
+    </div>
+
+    <!-- Scrollable content -->
+    <main class="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-2">
+      <!-- Photo card -->
+      <div class="pt-3">
+        <div class="rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] bg-white">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=335&h=220&fit=crop" alt="Sunset" class="w-full h-[200px] object-cover block" />
+          <div class="px-4 pt-3 pb-3 space-y-1.5">
+            <p class="flex items-center gap-1.5 text-[13px] text-neutral-700 font-medium"><span>🌍</span> Santa Monica</p>
+            <p class="flex items-center gap-1.5 text-[13px] text-neutral-700 font-medium"><span>📅</span> Nov 1st, 2025</p>
+            <p class="flex items-center gap-1.5 text-[13px] text-neutral-700 font-medium"><span>💗</span> Joy</p>
+            <p class="flex items-start gap-1.5 text-[12px] text-neutral-600 leading-snug"><span class="mt-0.5">✍️</span> The world stretches far beyond sight</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mt-5 flex border-b border-neutral-200">
+        <button type="button" class="flex-1 pb-3 text-center text-[15px] font-medium text-neutral-400 border-b-2 border-transparent -mb-px">Frame</button>
+        <button type="button" class="flex-1 pb-3 text-center text-[15px] font-semibold text-chronosnap border-b-2 border-chronosnap -mb-px">Voice</button>
+      </div>
+
+      <!-- Playback state: waveform + play button -->
+      <div class="flex flex-1 flex-col items-center justify-center px-2">
+        <div class="w-full max-w-[280px] h-[44px] rounded-full bg-[#FFF0E8] ring-1 ring-chronosnap/10 flex items-center px-4 gap-3">
+          <div class="flex-1 flex items-center justify-center gap-[2px] h-full py-3">
+            <svg viewBox="0 0 200 24" class="w-full h-full" preserveAspectRatio="none">
+              <g fill="#F4845F" opacity="0.4">
+                <rect x="2" y="10" width="2" height="4" rx="1"/><rect x="6" y="8" width="2" height="8" rx="1"/>
+                <rect x="10" y="9" width="2" height="6" rx="1"/><rect x="14" y="6" width="2" height="12" rx="1"/>
+                <rect x="18" y="7" width="2" height="10" rx="1"/><rect x="22" y="10" width="2" height="4" rx="1"/>
+                <rect x="26" y="5" width="2" height="14" rx="1"/><rect x="30" y="8" width="2" height="8" rx="1"/>
+                <rect x="34" y="4" width="2" height="16" rx="1"/><rect x="38" y="7" width="2" height="10" rx="1"/>
+                <rect x="42" y="9" width="2" height="6" rx="1"/><rect x="46" y="6" width="2" height="12" rx="1"/>
+                <rect x="50" y="10" width="2" height="4" rx="1"/><rect x="54" y="3" width="2" height="18" rx="1"/>
+                <rect x="58" y="7" width="2" height="10" rx="1"/><rect x="62" y="9" width="2" height="6" rx="1"/>
+                <rect x="66" y="5" width="2" height="14" rx="1"/><rect x="70" y="8" width="2" height="8" rx="1"/>
+                <rect x="74" y="10" width="2" height="4" rx="1"/><rect x="78" y="6" width="2" height="12" rx="1"/>
+                <rect x="82" y="4" width="2" height="16" rx="1"/><rect x="86" y="7" width="2" height="10" rx="1"/>
+                <rect x="90" y="9" width="2" height="6" rx="1"/><rect x="94" y="5" width="2" height="14" rx="1"/>
+                <rect x="98" y="8" width="2" height="8" rx="1"/><rect x="102" y="10" width="2" height="4" rx="1"/>
+                <rect x="106" y="6" width="2" height="12" rx="1"/><rect x="110" y="3" width="2" height="18" rx="1"/>
+                <rect x="114" y="7" width="2" height="10" rx="1"/><rect x="118" y="9" width="2" height="6" rx="1"/>
+                <rect x="122" y="5" width="2" height="14" rx="1"/><rect x="126" y="8" width="2" height="8" rx="1"/>
+                <rect x="130" y="6" width="2" height="12" rx="1"/><rect x="134" y="10" width="2" height="4" rx="1"/>
+                <rect x="138" y="7" width="2" height="10" rx="1"/><rect x="142" y="9" width="2" height="6" rx="1"/>
+                <rect x="146" y="10" width="2" height="4" rx="1"/><rect x="150" y="8" width="2" height="8" rx="1"/>
+                <rect x="154" y="10" width="2" height="4" rx="1"/><rect x="158" y="9" width="2" height="6" rx="1"/>
+                <rect x="162" y="10" width="2" height="4" rx="1"/><rect x="166" y="11" width="2" height="2" rx="1"/>
+              </g>
+            </svg>
+          </div>
+          <button type="button" class="shrink-0 w-8 h-8 rounded-full bg-chronosnap text-white flex items-center justify-center shadow-sm" aria-label="Play recording">
+            <i class="fa-solid fa-play text-[11px] ml-0.5"></i>
+          </button>
+        </div>
+
+        <button type="button" class="flex items-center gap-1.5 mt-5 text-[13px] font-medium text-neutral-500 hover:text-red-500 transition-colors">
+          <i class="fa-regular fa-trash-can text-[13px]"></i>
+          Delete
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom nav -->
+    <nav class="shrink-0 border-t border-neutral-100 flex items-center justify-around pt-2 pb-1 px-2 bg-white">
+      <a href="#" class="flex flex-col items-center gap-1 min-w-[72px] text-chronosnap"><i class="fa-solid fa-camera text-[22px]"></i><span class="text-[11px] font-semibold">Capture</span></a>
+      <a href="#" class="flex flex-col items-center gap-1 min-w-[72px] text-neutral-400"><i class="fa-regular fa-calendar text-[22px]"></i><span class="text-[11px] font-medium">Calendar</span></a>
+      <a href="#" class="flex flex-col items-center gap-1 min-w-[72px] text-neutral-400"><i class="fa-regular fa-user text-[22px]"></i><span class="text-[11px] font-medium">Profile</span></a>
+    </nav>
+  </div>
+</body>
+</html>

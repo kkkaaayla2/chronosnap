@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronosnap — Capture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { chronosnap: '#F4845F' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-200 flex items-center justify-center p-4 antialiased">
+  <!-- Phone frame: 375 × 812 -->
+  <div class="relative w-[375px] h-[812px] bg-black shadow-2xl overflow-hidden rounded-[2rem] ring-1 ring-black/10">
+    <div class="flex flex-col h-full w-full">
+      <!-- WeChat / mini-program style status bar -->
+      <header class="shrink-0 h-11 px-4 flex items-center justify-between bg-neutral-950 text-white text-[13px] font-medium tracking-tight">
+        <span>9:41</span>
+        <div class="flex items-center gap-1.5 text-[11px]">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <span class="flex items-center gap-0.5 ml-0.5">
+            <span class="opacity-90">100%</span>
+            <i class="fa-solid fa-battery-full text-sm"></i>
+          </span>
+        </div>
+      </header>
+
+      <!-- Top strip + viewfinder -->
+      <div class="relative flex-1 min-h-0 flex flex-col bg-neutral-950">
+        <!-- Flash control -->
+        <div class="absolute top-3 left-4 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-black/25 backdrop-blur-sm">
+          <i class="fa-solid fa-bolt text-lg text-amber-400" aria-hidden="true"></i>
+        </div>
+
+        <!-- Main viewfinder (real photo) -->
+        <div
+          class="flex-1 min-h-0 w-full bg-cover bg-center"
+          style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=375&h=550&fit=crop');"
+          role="img"
+          aria-label="Camera preview"
+        ></div>
+      </div>
+
+      <!-- Bottom controls (dark) -->
+      <div class="shrink-0 bg-neutral-950 px-5 pt-5 pb-4">
+        <div class="flex items-center justify-between">
+          <!-- Last capture thumbnail -->
+          <button
+            type="button"
+            class="shrink-0 w-12 h-12 rounded-lg overflow-hidden ring-1 ring-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-chronosnap"
+            aria-label="Open last photo"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=96&h=96&fit=crop"
+              alt=""
+              class="w-full h-full object-cover"
+              width="48"
+              height="48"
+            />
+          </button>
+
+          <!-- Shutter: white ring outer 70px, inner 62px -->
+          <button
+            type="button"
+            class="shrink-0 w-[70px] h-[70px] rounded-full bg-white/20 flex items-center justify-center shadow-lg shadow-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-chronosnap focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 ring-[3px] ring-white"
+            aria-label="Take photo"
+          >
+            <span class="w-[58px] h-[58px] rounded-full bg-white"></span>
+          </button>
+
+          <!-- Flip / refresh camera -->
+          <button
+            type="button"
+            class="shrink-0 w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center ring-1 ring-white/15 hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-chronosnap"
+            aria-label="Switch camera"
+          >
+            <i class="fa-solid fa-arrows-rotate text-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab bar: fixed to bottom of 812px container -->
+      <nav
+        class="shrink-0 h-[56px] bg-white border-t border-neutral-200/90 flex items-stretch text-[11px] font-medium"
+        aria-label="Main navigation"
+      >
+        <a
+          href="#"
+          class="flex-1 flex flex-col items-center justify-center gap-0.5 text-chronosnap relative"
+        >
+          <i class="fa-solid fa-camera text-[18px]" aria-hidden="true"></i>
+          <span>Capture</span>
+          <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-chronosnap" aria-hidden="true"></span>
+        </a>
+        <a
+          href="#"
+          class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500"
+        >
+          <i class="fa-regular fa-calendar text-[18px]" aria-hidden="true"></i>
+          <span>Calendar</span>
+        </a>
+        <a
+          href="#"
+          class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500"
+        >
+          <i class="fa-regular fa-user text-[18px]" aria-hidden="true"></i>
+          <span>Profile</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

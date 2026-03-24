@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronosnap — Story detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { chronosnap: '#F4845F' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-200 flex items-center justify-center p-4 antialiased">
+  <!-- Phone frame: 375 × 812 -->
+  <div class="relative w-[375px] h-[812px] bg-white shadow-2xl overflow-hidden rounded-[2rem] ring-1 ring-black/10 flex flex-col">
+    <!-- WeChat / mini-program style status bar -->
+    <header class="shrink-0 h-11 px-4 flex items-center justify-between bg-white text-neutral-900 text-[13px] font-semibold tracking-tight border-b border-neutral-100">
+      <span>9:41</span>
+      <div class="flex items-center gap-1.5 text-[11px] text-neutral-800">
+        <i class="fa-solid fa-signal"></i>
+        <i class="fa-solid fa-wifi"></i>
+        <span class="flex items-center gap-0.5 ml-0.5">
+          <span class="opacity-90">100%</span>
+          <i class="fa-solid fa-battery-full text-sm"></i>
+        </span>
+      </div>
+    </header>
+
+    <!-- App top bar -->
+    <div class="shrink-0 flex items-center justify-between px-3 h-12 border-b border-neutral-100 bg-white">
+      <button type="button" class="w-10 h-10 flex items-center justify-start text-chronosnap -ml-1" aria-label="Back">
+        <i class="fa-solid fa-chevron-left text-lg"></i>
+      </button>
+      <h1 class="text-[15px] font-semibold text-neutral-900 text-center flex-1 truncate px-2">October, 3rd, 2025</h1>
+      <button type="button" class="text-[15px] font-semibold text-chronosnap w-16 text-right pr-1">share</button>
+    </div>
+
+    <!-- Scrollable cards -->
+    <main class="flex-1 min-h-0 overflow-y-auto bg-white px-4 pt-4 pb-2">
+      <!-- Card 1 -->
+      <article class="relative rounded-2xl bg-white border border-neutral-200/90 shadow-sm shadow-neutral-200/80 p-3 mb-4">
+        <button
+          type="button"
+          class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/95 border border-neutral-200 text-neutral-500 flex items-center justify-center shadow-sm hover:text-chronosnap"
+          aria-label="Edit memory"
+        >
+          <i class="fa-solid fa-pencil text-[13px]"></i>
+        </button>
+        <div class="rounded-xl overflow-hidden ring-[3px] ring-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)]">
+          <img
+            src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=335&h=250&fit=crop"
+            alt=""
+            class="w-full h-[188px] object-cover block"
+            width="335"
+            height="250"
+          />
+        </div>
+        <div class="pt-3 space-y-1.5 pr-10">
+          <p class="text-[13px] text-neutral-600">🗓 October, 3rd, 2025</p>
+          <p class="text-[13px] font-semibold text-neutral-800">💗 Happy</p>
+          <p class="text-[14px] text-neutral-700 leading-relaxed">✍️ I'll see you everywhere in the world.</p>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="relative rounded-2xl bg-white border border-neutral-200/90 shadow-sm shadow-neutral-200/80 p-3 mb-4">
+        <button
+          type="button"
+          class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/95 border border-neutral-200 text-neutral-500 flex items-center justify-center shadow-sm hover:text-chronosnap"
+          aria-label="Edit memory"
+        >
+          <i class="fa-solid fa-pencil text-[13px]"></i>
+        </button>
+        <div class="rounded-xl overflow-hidden ring-[3px] ring-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)]">
+          <img
+            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=335&h=250&fit=crop"
+            alt=""
+            class="w-full h-[188px] object-cover block"
+            width="335"
+            height="250"
+          />
+        </div>
+        <div class="pt-3 space-y-1.5 pr-10">
+          <p class="text-[13px] text-neutral-600">🗓 October, 3rd, 2025</p>
+          <p class="text-[13px] font-semibold text-neutral-800">💗 Happy</p>
+          <p class="text-[14px] text-neutral-700 leading-relaxed">✍️ I'll see you everywhere in the world.</p>
+        </div>
+      </article>
+    </main>
+
+    <!-- Tab bar -->
+    <nav
+      class="shrink-0 h-[56px] bg-white border-t border-neutral-200/90 flex items-stretch text-[11px] font-medium"
+      aria-label="Main navigation"
+    >
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500">
+        <i class="fa-solid fa-camera text-[18px]" aria-hidden="true"></i>
+        <span>Capture</span>
+      </a>
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-chronosnap relative">
+        <i class="fa-regular fa-calendar text-[18px]" aria-hidden="true"></i>
+        <span>Calendar</span>
+        <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-chronosnap" aria-hidden="true"></span>
+      </a>
+      <a href="#" class="flex-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-neutral-500">
+        <i class="fa-regular fa-user text-[18px]" aria-hidden="true"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

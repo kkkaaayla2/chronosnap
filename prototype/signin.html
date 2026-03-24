@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sign In — Chronosnap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4 font-sans antialiased text-gray-900">
+  <!-- Phone frame: 375×812, iOS-style -->
+  <div
+    class="relative flex w-[375px] h-[812px] flex-col overflow-hidden rounded-[2.5rem] border border-gray-200/80 bg-white shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.04)]"
+  >
+    <!-- WeChat / iOS-style status bar -->
+    <header
+      class="flex h-11 shrink-0 items-center justify-between px-5 pt-1 text-[13px] font-semibold tracking-tight text-gray-900"
+      aria-hidden="true"
+    >
+      <span class="pl-0.5">9:41</span>
+      <div class="flex items-center gap-1.5 text-gray-900">
+        <i class="fa-solid fa-signal text-[11px]" aria-hidden="true"></i>
+        <i class="fa-solid fa-wifi text-[12px]" aria-hidden="true"></i>
+        <span class="flex items-center gap-0.5 rounded-sm border border-gray-400/60 px-1 py-px">
+          <span class="h-2 w-5 rounded-[1px] bg-gray-900"></span>
+          <span class="h-1 w-0.5 rounded-[1px] bg-gray-900"></span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main scroll area -->
+    <main class="flex min-h-0 flex-1 flex-col px-6 pb-10 pt-1">
+      <a
+        href="#"
+        class="mb-6 -ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full text-xl font-semibold text-[#FF6B35] transition-opacity hover:opacity-80 active:opacity-70"
+        aria-label="Back"
+      >
+        &lt;
+      </a>
+
+      <h1 class="text-[28px] font-bold leading-tight tracking-tight text-gray-900">Welcome back</h1>
+      <p class="mt-2 text-[15px] leading-relaxed text-gray-500">Sign in to continue your journey</p>
+
+      <form class="mt-8 flex flex-1 flex-col" action="#" method="post" onsubmit="return false;">
+        <div class="space-y-5">
+          <div>
+            <label for="email" class="mb-2 block text-[15px] font-medium text-gray-900">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="sarah.p@email.com"
+              class="h-12 w-full rounded-xl border border-[#E5E5E5] bg-white px-4 text-[15px] text-gray-900 placeholder:text-gray-400 outline-none ring-0 transition-shadow focus:border-[#FF6B35]/40 focus:shadow-[0_0_0_3px_rgba(255,107,53,0.12)]"
+            />
+          </div>
+          <div>
+            <label for="password" class="mb-2 block text-[15px] font-medium text-gray-900">Password</label>
+            <div class="relative">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="h-12 w-full rounded-xl border border-[#E5E5E5] bg-white py-3 pl-4 pr-[4.5rem] text-[15px] text-gray-900 placeholder:text-gray-400 outline-none transition-shadow focus:border-[#FF6B35]/40 focus:shadow-[0_0_0_3px_rgba(255,107,53,0.12)]"
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-[14px] font-medium text-[#FF6B35] hover:opacity-80 active:opacity-70"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 flex justify-end">
+          <a href="#" class="text-[14px] font-medium text-[#FF6B35] hover:opacity-80 active:opacity-70">Forgot password?</a>
+        </div>
+
+        <button
+          type="submit"
+          class="mt-8 h-[52px] w-full rounded-full bg-gradient-to-r from-[#FFB347] to-[#FF6B35] text-[16px] font-semibold text-white shadow-sm transition-opacity hover:opacity-95 active:opacity-90"
+        >
+          Sign In
+        </button>
+
+        <div class="mt-8 flex items-center gap-4">
+          <span class="h-px flex-1 bg-[#E5E5E5]" aria-hidden="true"></span>
+          <span class="text-[13px] font-medium uppercase tracking-wide text-gray-400">or</span>
+          <span class="h-px flex-1 bg-[#E5E5E5]" aria-hidden="true"></span>
+        </div>
+
+        <div class="mt-6 space-y-3">
+          <button
+            type="button"
+            class="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#E5E5E5] bg-white text-[15px] font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 active:bg-gray-100"
+          >
+            <i class="fa-brands fa-google text-[18px] text-[#4285F4]" aria-hidden="true"></i>
+            Continue with Google
+          </button>
+          <button
+            type="button"
+            class="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#E5E5E5] bg-white text-[15px] font-medium text-gray-800 shadow-sm transition-colors hover:bg-gray-50 active:bg-gray-100"
+          >
+            <i class="fa-brands fa-apple text-[20px] text-gray-900" aria-hidden="true"></i>
+            Continue with Apple
+          </button>
+        </div>
+
+        <p class="mt-auto pt-10 text-center text-[14px] text-gray-500">
+          Don&apos;t have an account?
+          <a href="#" class="font-semibold text-[#FF6B35] hover:opacity-80 active:opacity-70">Sign Up</a>
+        </p>
+      </form>
+    </main>
+
+    <!-- Home indicator -->
+    <div class="flex shrink-0 justify-center pb-2 pt-1" aria-hidden="true">
+      <div class="h-1 w-[134px] rounded-full bg-gray-900/20"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('password');
+      var btn = document.getElementById('toggle-password');
+      if (!input || !btn) return;
+      btn.addEventListener('click', function () {
+        var showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        btn.textContent = showing ? 'Show' : 'Hide';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronosnap — Voice Recording</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { chronosnap: '#F4845F' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244,132,95,0.3); }
+      50% { box-shadow: 0 0 0 10px rgba(244,132,95,0); }
+    }
+    .recording-pill { animation: pulse-ring 1.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-200 flex items-center justify-center p-4 antialiased">
+  <div class="relative w-[375px] h-[812px] bg-white shadow-2xl overflow-hidden rounded-[2rem] ring-1 ring-black/10 flex flex-col">
+
+    <!-- Status bar -->
+    <header class="shrink-0 h-11 px-4 flex items-end justify-between pb-1.5 bg-white text-neutral-900 select-none">
+      <span class="text-[15px] font-semibold tracking-tight">9:41</span>
+      <div class="flex items-center gap-1 text-[12px] text-neutral-800">
+        <i class="fa-solid fa-signal text-[11px]"></i>
+        <i class="fa-solid fa-wifi text-[11px]"></i>
+        <span class="flex items-center gap-0.5 ml-0.5 text-[11px] font-semibold">100% <i class="fa-solid fa-battery-full text-[14px]"></i></span>
+      </div>
+    </header>
+
+    <!-- Top bar -->
+    <div class="relative shrink-0 h-12 px-3 flex items-center justify-between border-b border-neutral-100">
+      <button type="button" class="w-10 h-10 flex items-center justify-start text-chronosnap"><i class="fa-solid fa-chevron-left text-lg"></i></button>
+      <h1 class="absolute left-1/2 -translate-x-1/2 text-[17px] font-bold text-neutral-900">Edit Memory</h1>
+      <button type="button" class="text-[16px] font-semibold text-chronosnap px-2 py-1">Save</button>
+    </div>
+
+    <!-- Scrollable content -->
+    <main class="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-2">
+      <!-- Photo card -->
+      <div class="pt-3">
+        <div class="rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] bg-white">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=335&h=220&fit=crop" alt="Sunset" class="w-full h-[200px] object-cover block" />
+          <div class="px-4 pt-3 pb-3 space-y-1.5">
+            <p class="flex items-center gap-1.5 text-[13px] text-neutral-700 font-medium"><span>🌍</span> Santa Monica</p>
+            <p class="flex items-center gap-1.5 text-[13px] text-neutral-700 font-medium"><span>📅</span> Nov 1st, 2025</p>
+            <p class="flex items-center gap-1.5 text-[13px] text-neutral-700 font-medium"><span>💗</span> Joy</p>
+            <p class="flex items-start gap-1.5 text-[12px] text-neutral-600 leading-snug"><span class="mt-0.5">✍️</span> The world stretches far beyond sight</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mt-5 flex border-b border-neutral-200">
+        <button type="button" class="flex-1 pb-3 text-center text-[15px] font-medium text-neutral-400 border-b-2 border-transparent -mb-px">Frame</button>
+        <button type="button" class="flex-1 pb-3 text-center text-[15px] font-semibold text-chronosnap border-b-2 border-chronosnap -mb-px">Voice</button>
+      </div>
+
+      <!-- Recording state -->
+      <div class="flex flex-1 flex-col items-center justify-center px-2">
+        <!-- Recording pill -->
+        <div class="recording-pill w-full max-w-[280px] h-[48px] rounded-full bg-gradient-to-r from-[#FFB347] to-[#FF6B35] flex items-center justify-center shadow-md shadow-orange-400/25">
+          <span class="text-[15px] font-semibold text-white tracking-wide">Recording...</span>
+        </div>
+
+        <!-- Control buttons: Cancel / Stop / Confirm -->
+        <div class="flex items-center gap-6 mt-6">
+          <button type="button" class="w-10 h-10 rounded-full border-2 border-chronosnap flex items-center justify-center text-chronosnap hover:bg-chronosnap/5 transition-colors" aria-label="Cancel">
+            <i class="fa-solid fa-xmark text-[16px]"></i>
+          </button>
+          <button type="button" class="w-10 h-10 rounded-full border-2 border-chronosnap flex items-center justify-center text-chronosnap hover:bg-chronosnap/5 transition-colors" aria-label="Stop recording">
+            <i class="fa-solid fa-stop text-[14px]"></i>
+          </button>
+          <button type="button" class="w-10 h-10 rounded-full border-2 border-chronosnap flex items-center justify-center text-chronosnap hover:bg-chronosnap/5 transition-colors" aria-label="Confirm recording">
+            <i class="fa-solid fa-check text-[16px]"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom nav -->
+    <nav class="shrink-0 border-t border-neutral-100 flex items-center justify-around pt-2 pb-1 px-2 bg-white">
+      <a href="#" class="flex flex-col items-center gap-1 min-w-[72px] text-chronosnap"><i class="fa-solid fa-camera text-[22px]"></i><span class="text-[11px] font-semibold">Capture</span></a>
+      <a href="#" class="flex flex-col items-center gap-1 min-w-[72px] text-neutral-400"><i class="fa-regular fa-calendar text-[22px]"></i><span class="text-[11px] font-medium">Calendar</span></a>
+      <a href="#" class="flex flex-col items-center gap-1 min-w-[72px] text-neutral-400"><i class="fa-regular fa-user text-[22px]"></i><span class="text-[11px] font-medium">Profile</span></a>
+    </nav>
+  </div>
+</body>
+</html>
