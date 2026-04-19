@@ -1,28 +1,92 @@
 <!--index.wxml-->
-<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    <view class="userinfo">
-      <block wx:if="{{canIUseNicknameComp && !hasUserInfo}}">
-        <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-          <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
-        </button>
-        <view class="nickname-wrapper">
-          <text class="nickname-label">昵称</text>
-          <input type="nickname" class="nickname-input" placeholder="请输入昵称" bind:change="onInputChange" />
-        </view>
-      </block>
-      <block wx:elif="{{!hasUserInfo}}">
-        <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
-        <view wx:else> 请使用2.10.4及以上版本基础库 </view>
-      </block>
-      <block wx:else>
-        <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
-        <text class="userinfo-nickname">{{userInfo.nickName}}</text>
-      </block>
+<scroll-view class="page" scroll-y type="list">
+  <!-- Header gradient band + Avatar -->
+  <view class="header-band">
+    <view class="gradient-bg"></view>
+    <view class="avatar-section">
+      <image
+        class="avatar"
+        src="{{userInfo.avatarUrl}}"
+        mode="aspectFill"
+      />
+      <text class="user-name">{{userInfo.nickName}}</text>
+      <text class="user-email">{{userInfo.email}}</text>
     </view>
-    <view class="usermotto">
-      <text class="user-motto">{{motto}}</text>
+  </view>
+
+  <view class="content">
+    <!-- Stats Card -->
+    <view class="card stats-card">
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{stats.totalMemories}}</text>
+          <text class="stat-label">TOTAL</text>
+          <text class="stat-desc">Memories</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.emotionsCaptured}}</text>
+          <text class="stat-label">EMOTIONS</text>
+          <text class="stat-desc">Captured</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.daysActive}}</text>
+          <text class="stat-label">DAYS</text>
+          <text class="stat-desc">Active</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Most Felt Emotions -->
+    <view class="card emotions-card">
+      <text class="section-title">Most Felt Emotions</text>
+      <view class="emotion-list">
+        <view class="emotion-item" wx:for="{{emotions}}" wx:key="name">
+          <view class="emotion-header">
+            <text class="emotion-name">{{item.name}}</text>
+            <text class="emotion-count">{{item.count}}</text>
+          </view>
+          <view class="progress-track">
+            <view class="progress-fill progress-fill-{{index}}" style="width: {{item.percent}}%"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Account Section -->
+    <view class="card menu-card">
+      <text class="menu-title">ACCOUNT</text>
+      <view class="menu-item" wx:for="{{accountMenus}}" wx:key="label" bindtap="onMenuTap" data-menu="{{item.label}}">
+        <text class="menu-item-label">{{item.label}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- Privacy & Security Section -->
+    <view class="card menu-card" style="margin-bottom: 8rpx;">
+      <text class="menu-title">PRIVACY & SECURITY</text>
+      <view class="menu-item" wx:for="{{privacyMenus}}" wx:key="label" bindtap="onMenuTap" data-menu="{{item.label}}">
+        <text class="menu-item-label">{{item.label}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
     </view>
   </view>
 </scroll-view>
+
+<!-- Bottom Tab Bar -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="onTabTap" data-tab="capture">
+    <text class="tab-icon">📷</text>
+    <text class="tab-label">Capture</text>
+  </view>
+  <view class="tab-item" bindtap="onTabTap" data-tab="calendar">
+    <text class="tab-icon">📅</text>
+    <text class="tab-label">Calendar</text>
+  </view>
+  <view class="tab-item tab-active" bindtap="onTabTap" data-tab="profile">
+    <text class="tab-icon">👤</text>
+    <text class="tab-label">Profile</text>
+    <view class="tab-indicator"></view>
+  </view>
+</view>

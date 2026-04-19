@@ -6,47 +6,458 @@
   <title>Chronosnap — 原型设计总览</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            chronosnap: '#F4845F',
-            'cs-light': '#FFF8F0',
-            'cs-orange': '#FF8C42',
-            'cs-gradient-start': '#FFB347',
-            'cs-gradient-end': '#FF6B35',
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --linen: #faf5ee;
+      --cream: #f3ece1;
+      --parchment: #ebe3d5;
+      --warm-white: #fefcf9;
+      --terracotta: #b5623a;
+      --terracotta-soft: #c87a52;
+      --terracotta-pale: rgba(181,98,58,0.08);
+      --sage: #6b7f60;
+      --sage-pale: rgba(107,127,96,0.1);
+      --rose: #b07f79;
+      --rose-pale: rgba(176,127,121,0.1);
+      --chocolate: #3a2e24;
+      --warm-brown: #5c4a3a;
+      --text-body: #4a3f34;
+      --text-muted: #7a6e60;
+      --text-faint: #998c7e;
+      --border-warm: rgba(58,46,36,0.1);
+      --shadow-warm: rgba(90,60,30,0.07);
+      --font-display: 'Fraunces', 'Georgia', serif;
+      --font-body: 'DM Sans', 'system-ui', sans-serif;
+      --focus-ring: rgba(181,98,58,0.5);
+      --transition-base: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-slow: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--linen);
+      color: var(--text-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Skip link (a11y) ── */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      padding: 0.75rem 1.5rem;
+      background: var(--chocolate);
+      color: var(--warm-white);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: none;
+    }
+
+    /* ── Focus-visible (a11y) ── */
+    :focus-visible {
+      outline: 2px solid var(--terracotta-soft);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    :focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    /* ── Paper texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.3;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+    }
+
+    /* ── Warm glow (top) ── */
+    .warmth-glow {
+      position: fixed;
+      top: -280px;
+      right: -100px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(ellipse, rgba(181,98,58,0.06) 0%, rgba(176,127,121,0.04) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .warmth-glow-2 {
+      position: fixed;
+      bottom: -200px;
+      left: -150px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(107,127,96,0.05) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,245,238,0.88);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--terracotta) 0%, #944f2c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 12px rgba(181,98,58,0.3);
+    }
+
+    .logo-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--chocolate);
+    }
+
+    .logo-text span {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-top: -1px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .header-meta .sep {
+      width: 1px;
+      height: 12px;
+      background: var(--border-warm);
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid rgba(181,98,58,0.2);
+      color: var(--terracotta);
+      background: var(--terracotta-pale);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--terracotta-soft);
+    }
+
+    .hero h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--chocolate);
+    }
+
+    .hero h2 em {
+      font-style: normal;
+      font-weight: 900;
+      color: var(--terracotta);
+    }
+
+    .hero-desc {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--text-body);
+      max-width: 480px;
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 280px;
+      height: 280px;
+    }
+
+    .hero-card {
+      position: absolute;
+      width: 160px;
+      height: 200px;
+      border-radius: 12px;
+      background: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 8px 32px var(--shadow-warm), 0 2px 8px rgba(0,0,0,0.03);
+      overflow: hidden;
+      transition: transform var(--transition-slow);
+    }
+
+    .hero-card-img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-text {
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .hero-card:nth-child(1) {
+      top: 0;
+      left: 0;
+      transform: rotate(-6deg);
+      z-index: 1;
+    }
+    .hero-card:nth-child(2) {
+      top: 30px;
+      right: 0;
+      transform: rotate(4deg);
+      z-index: 2;
+    }
+    .hero-card:nth-child(3) {
+      bottom: -10px;
+      left: 50px;
+      transform: rotate(-2deg);
+      z-index: 3;
+    }
+
+    .hero-visual:hover .hero-card:nth-child(1) { transform: rotate(-9deg) translateY(-4px); }
+    .hero-visual:hover .hero-card:nth-child(2) { transform: rotate(7deg) translateY(-6px); }
+    .hero-visual:hover .hero-card:nth-child(3) { transform: rotate(1deg) translateY(-3px); }
+
+
+    /* ── Content ── */
+    .content-area {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .flow-section {
+      margin-bottom: clamp(4rem, 7vw, 5.5rem);
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-num-ring {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--terracotta-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-num-ring span {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .section-titles h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--chocolate);
+      letter-spacing: -0.01em;
+    }
+
+    .section-titles p {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border-warm), transparent);
+      margin-left: 12px;
+    }
+
+    /* ── Screen grid ── */
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+      gap: 2rem 1.8rem;
+    }
+
+    .screen-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Phone frame: scrapbook photo feel ── */
+    .phone-wrap {
+      position: relative;
+      padding: 10px 10px 6px;
+      background: var(--warm-white);
+      border-radius: 14px;
+      border: 1px solid rgba(58,46,36,0.06);
+      box-shadow:
+        0 1px 3px rgba(90,60,30,0.04),
+        0 6px 24px rgba(90,60,30,0.06),
+        0 16px 48px rgba(90,60,30,0.04);
+      transition:
+        transform var(--transition-slow),
+        box-shadow var(--transition-slow),
+        border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .phone-wrap:hover {
+      transform: translateY(-8px) rotate(-0.5deg);
+      border-color: rgba(181,98,58,0.12);
+      box-shadow:
+        0 2px 6px rgba(90,60,30,0.06),
+        0 12px 32px rgba(90,60,30,0.1),
+        0 24px 56px rgba(90,60,30,0.06);
+    }
+
+    .phone-wrap:focus-visible {
+      outline: 2px solid var(--terracotta-soft);
+      outline-offset: 4px;
+      border-radius: 14px;
+    }
+
+    .phone-wrap:active {
+      transform: translateY(-4px) scale(0.99);
+      transition-duration: 0.15s;
+    }
+
+    .phone-wrap .tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 48px;
+      height: 18px;
+      background: rgba(181,98,58,0.1);
+      border: 1px solid rgba(181,98,58,0.06);
+      border-radius: 2px;
+      z-index: 3;
+    }
+
     .phone-frame {
       width: 200px;
       height: 410px;
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow:
-        0 4px 20px -4px rgba(0,0,0,0.08),
-        0 12px 40px -8px rgba(0,0,0,0.06);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
       position: relative;
-      background: #e5e5e5;
+      background: #e8e0d4;
     }
-    .phone-frame:hover {
-      transform: translateY(-6px) scale(1.02);
-      box-shadow:
-        0 8px 30px -4px rgba(244,132,95,0.15),
-        0 20px 50px -8px rgba(0,0,0,0.1);
-    }
+
     .phone-frame iframe {
       width: 430px;
       height: 880px;
@@ -55,295 +466,924 @@
       transform-origin: top left;
       pointer-events: none;
     }
-    .phone-frame:hover iframe {
+
+
+    .screen-label {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .screen-label-cn {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--chocolate);
+    }
+
+    .screen-label-en {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-top: 3px;
+    }
+
+
+    /* ── Decorative divider ── */
+    .deco-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: clamp(2rem, 4vw, 3rem) 0;
+      color: var(--text-faint);
+      user-select: none;
+    }
+
+    .deco-divider .line {
+      width: 40px;
+      height: 1px;
+      background: var(--border-warm);
+    }
+
+    .deco-divider svg {
+      opacity: 0.35;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      margin-top: clamp(2rem, 5vw, 4rem);
+      padding: 2.5rem clamp(1.5rem, 4vw, 3rem) 3rem;
+      text-align: center;
+    }
+
+    .footer-deco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-deco .fl {
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--text-faint));
+    }
+
+    .footer-deco .fr {
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(to left, transparent, var(--text-faint));
+    }
+
+    .site-footer p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .site-footer .footer-sub {
+      font-size: 0.72rem;
+      color: var(--text-faint);
+      margin-top: 6px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--terracotta-soft);
+      margin-bottom: 1rem;
+    }
+
+    /* ══════════════════════════════════════
+       Modal Viewer
+       ══════════════════════════════════════ */
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30,24,18,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .viewer-overlay.open {
+      opacity: 1;
       pointer-events: auto;
     }
-    .screen-card {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .viewer-phone {
+      position: relative;
+      width: 430px;
+      height: 880px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #d4d0ca;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      transform: scale(0.85) translateY(30px);
+      transform-origin: center center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .screen-card:hover {
-      transform: translateY(-2px);
+    .viewer-overlay.open .viewer-phone {
+      transform: scale(var(--viewer-scale, 1)) translateY(0);
     }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .viewer-phone iframe {
+      width: 430px;
+      height: 880px;
+      border: none;
+      display: block;
     }
-    .animate-in {
-      animation: fadeInUp 0.5s ease-out forwards;
+
+    .viewer-hotspots {
+      position: absolute;
+      top: 34px;
+      left: 27.5px;
+      width: 375px;
+      height: 812px;
+      z-index: 2;
+    }
+
+    .hotspot {
+      position: absolute;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+    .hotspot:hover {
+      background: rgba(194,112,69,0.1);
+    }
+
+    .hotspot-pulse {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e63946;
+      box-shadow: 0 0 8px 2px rgba(230,57,70,0.5);
+      animation: pulse-ring 1.6s ease-out infinite, pulse-glow 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 8px 2px rgba(230,57,70,0.6), 0 0 0 0 rgba(230,57,70,0.5); transform: scale(1); }
+      50% { box-shadow: 0 0 12px 4px rgba(230,57,70,0.4), 0 0 0 10px rgba(230,57,70,0.15); transform: scale(1.15); }
+      100% { box-shadow: 0 0 8px 2px rgba(230,57,70,0.6), 0 0 0 18px rgba(230,57,70,0); transform: scale(1); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { background: #e63946; }
+      50% { background: #ff4d5a; }
+    }
+
+    .viewer-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 510;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .viewer-close:hover {
+      background: rgba(255,255,255,0.22);
+      transform: scale(1.08);
+    }
+
+    .viewer-screen-name {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 510;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.65);
+      background: rgba(30,24,18,0.55);
+      backdrop-filter: blur(8px);
+      padding: 8px 20px;
+      border-radius: 100px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .viewer-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 510;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, color 0.2s;
+    }
+    .viewer-nav:hover {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .viewer-nav:disabled {
+      opacity: 0.2;
+      cursor: default;
+    }
+    .viewer-nav.prev { left: max(12px, calc(50% - 230px)); }
+    .viewer-nav.next { right: max(12px, calc(50% - 230px)); }
+
+    .viewer-hint {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 510;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: rgba(80,60,50,0.7);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* ── Scroll animations ── */
+    .reveal {
       opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .screen-item.reveal {
+      transform: translateY(30px) scale(0.98);
+    }
+
+    .screen-item.reveal.visible {
+      transform: translateY(0) scale(1);
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      .phone-wrap:hover {
+        transform: none;
+      }
+      .hero-visual:hover .hero-card {
+        transform: none;
+      }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .hero-right {
+        justify-content: flex-start;
+      }
+      .hero-visual {
+        width: 220px;
+        height: 220px;
+      }
+      .hero-card {
+        width: 128px;
+        height: 160px;
+      }
+      .hero-card-img {
+        height: 100px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-right {
+        display: none;
+      }
+      .screen-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .phone-frame {
+        width: 160px;
+        height: 328px;
+      }
+      .phone-wrap {
+        padding: 8px 8px 5px;
+      }
+      .phone-frame iframe {
+        width: 344px;
+        height: 704px;
+        transform: scale(0.465);
+      }
+      .header-meta .hide-mobile {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .screen-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .phone-frame {
+        width: 140px;
+        height: 287px;
+      }
+      .phone-frame iframe {
+        width: 301px;
+        height: 616px;
+        transform: scale(0.465);
+      }
+      .hero {
+        padding-top: clamp(2rem, 5vw, 3.5rem);
+      }
     }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-orange-50/30">
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="warmth-glow" aria-hidden="true"></div>
+  <div class="warmth-glow-2" aria-hidden="true"></div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="flex items-center justify-between h-16">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #FFB347, #FF6B35);">
-            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-              <circle cx="12" cy="13" r="3"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-lg font-bold text-slate-900 tracking-tight">Chronosnap</h1>
-            <p class="text-[11px] text-slate-400 font-medium -mt-0.5">Prototype Overview</p>
-          </div>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+            <circle cx="12" cy="13" r="3"/>
+          </svg>
         </div>
-        <div class="flex items-center gap-3">
-          <span class="text-xs text-slate-400 hidden sm:block">16 Screens</span>
-          <span class="h-4 w-px bg-slate-200 hidden sm:block"></span>
-          <span class="text-xs text-slate-400 hidden sm:block">iPhone 16 Pro Max</span>
-          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold text-chronosnap bg-orange-50 ring-1 ring-orange-100">
-            v1.0
-          </span>
+        <div class="logo-text">
+          <h1>Chronosnap</h1>
+          <span>Prototype Gallery</span>
         </div>
+      </div>
+      <div class="header-meta">
+        <span class="hide-mobile">16 Screens</span>
+        <span class="sep hide-mobile"></span>
+        <span class="hide-mobile">iPhone 16 Pro Max</span>
+        <span class="badge">v 1.0</span>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+  <!-- Hero -->
+  <section class="hero reveal">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Prototype Overview</div>
+        <h2>AI 相框 × 语音故事 × 情绪图谱：<br><em>重新定义你和照片的关系</em></h2>
+        <p class="hero-desc">
+          Chronosnap 拒绝做冰冷的图库。它倾听你讲述那一刻的发生，感知画面背后的悲喜，将散落的瞬间，串联成一条随时可以回放的鲜活时间线。
+        </p>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img class="hero-card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=320&h=260&fit=crop" alt="" loading="lazy">
+            <div class="hero-card-text">"The sea breeze carried stories from afar"</div>
+          </div>
+          <div class="hero-card">
+            <img class="hero-card-img" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=320&h=260&fit=crop" alt="" loading="lazy">
+            <div class="hero-card-text">"Sunlight through the leaves, a quiet afternoon"</div>
+          </div>
+          <div class="hero-card">
+            <img class="hero-card-img" src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=320&h=260&fit=crop" alt="" loading="lazy">
+            <div class="hero-card-text">"That sunset reminded me of you"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Hero section -->
-    <div class="text-center mb-14 animate-in" style="animation-delay: 0.1s;">
-      <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-        Chronosnap 原型设计
-      </h2>
-      <p class="mt-3 text-base text-slate-500 max-w-lg mx-auto leading-relaxed">
-        将瞬间变为回忆，用故事和情感点缀每一张照片。
-      </p>
+  <main id="main-content" class="content-area" role="main">
+
+    <!-- Section 1: Onboarding -->
+    <section class="flow-section">
+      <div class="section-header reveal">
+        <div class="section-num-ring"><span>1</span></div>
+        <div class="section-titles">
+          <h3>启动与登录</h3>
+          <p>Onboarding &amp; Authentication</p>
+        </div>
+        <div class="section-line"></div>
+      </div>
+      <div class="screen-grid">
+        <div class="screen-item reveal" style="transition-delay:0.05s">
+          <div class="phone-wrap" tabindex="0" aria-label="欢迎页 Landing Screen">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="landing.html" title="Landing Screen" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="screen-label">
+            <div class="screen-label-cn">欢迎页</div>
+            <div class="screen-label-en">Landing</div>
+          </div>
+        </div>
+        <div class="screen-item reveal" style="transition-delay:0.12s">
+          <div class="phone-wrap" tabindex="0" aria-label="登录页 Sign In Screen">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="signin.html" title="Sign In Screen" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="screen-label">
+            <div class="screen-label-cn">登录页</div>
+            <div class="screen-label-en">Sign In</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="deco-divider reveal" aria-hidden="true">
+      <div class="line"></div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><circle cx="12" cy="12" r="3"/></svg>
+      <div class="line"></div>
     </div>
 
-    <!-- Section 1: Onboarding Flow -->
-    <section class="mb-16">
-      <div class="flex items-center gap-3 mb-8 animate-in" style="animation-delay: 0.2s;">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-100 text-chronosnap font-bold text-sm">1</div>
-        <div>
-          <h3 class="text-lg font-bold text-slate-900">启动与登录</h3>
-          <p class="text-sm text-slate-400">Onboarding & Authentication</p>
+    <!-- Section 2: Capture & Edit -->
+    <section class="flow-section">
+      <div class="section-header reveal">
+        <div class="section-num-ring"><span>2</span></div>
+        <div class="section-titles">
+          <h3>拍摄与编辑</h3>
+          <p>Capture &amp; Edit Memory</p>
         </div>
-        <div class="flex-1 h-px bg-gradient-to-r from-slate-200 to-transparent ml-4"></div>
+        <div class="section-line"></div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
-        <!-- Landing -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.25s;">
-          <div class="phone-frame">
-            <iframe src="landing.html" title="Landing Screen" loading="lazy"></iframe>
+      <div class="screen-grid">
+        <div class="screen-item reveal" style="transition-delay:0.05s">
+          <div class="phone-wrap" tabindex="0" aria-label="拍摄页 Camera Screen">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="camera.html" title="Camera Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">欢迎页</p>
-            <p class="text-xs text-slate-400 mt-0.5">Landing Screen</p>
-          </div>
-        </div>
-        <!-- Sign In -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.3s;">
-          <div class="phone-frame">
-
-            <iframe src="signin.html" title="Sign In Screen" loading="lazy"></iframe>
-          </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">登录页</p>
-            <p class="text-xs text-slate-400 mt-0.5">Sign In Screen</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">拍摄页</div>
+            <div class="screen-label-en">Camera</div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Core Capture Flow -->
-    <section class="mb-16">
-      <div class="flex items-center gap-3 mb-8 animate-in" style="animation-delay: 0.35s;">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-100 text-chronosnap font-bold text-sm">2</div>
-        <div>
-          <h3 class="text-lg font-bold text-slate-900">拍摄与编辑</h3>
-          <p class="text-sm text-slate-400">Capture & Edit Memory</p>
-        </div>
-        <div class="flex-1 h-px bg-gradient-to-r from-slate-200 to-transparent ml-4"></div>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
-        <!-- Camera -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.4s;">
-          <div class="phone-frame">
-
-            <iframe src="camera.html" title="Camera Screen" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.1s">
+          <div class="phone-wrap" tabindex="0" aria-label="相册选择 Album Picker">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="album.html" title="Album Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">拍摄页</p>
-            <p class="text-xs text-slate-400 mt-0.5">Camera Screen</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">相册选择</div>
+            <div class="screen-label-en">Album Picker</div>
           </div>
         </div>
-        <!-- Album -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.43s;">
-          <div class="phone-frame">
-            <iframe src="album.html" title="Album Screen" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.15s">
+          <div class="phone-wrap" tabindex="0" aria-label="AI 生成中 AI Generating">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="edit-ai-generating.html" title="AI Generating Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">相册选择</p>
-            <p class="text-xs text-slate-400 mt-0.5">Album Picker</p>
-          </div>
-        </div>
-        <!-- AI Generating -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.47s;">
-          <div class="phone-frame">
-            <iframe src="edit-ai-generating.html" title="AI Generating Screen" loading="lazy"></iframe>
-          </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">AI 生成中</p>
-            <p class="text-xs text-slate-400 mt-0.5">AI Generating</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">AI 生成中</div>
+            <div class="screen-label-en">AI Generating</div>
           </div>
         </div>
-        <!-- Edit Frame -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.51s;">
-          <div class="phone-frame">
-            <iframe src="edit-frame.html" title="Edit Frame Screen" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.2s">
+          <div class="phone-wrap" tabindex="0" aria-label="相框编辑 Edit Frame">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="edit-frame.html" title="Edit Frame Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">相框编辑</p>
-            <p class="text-xs text-slate-400 mt-0.5">Edit Frame</p>
-          </div>
-        </div>
-        <!-- AI Result -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.53s;">
-          <div class="phone-frame">
-            <iframe src="edit-ai-result.html" title="AI Result Screen" loading="lazy"></iframe>
-          </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">AI 结果编辑</p>
-            <p class="text-xs text-slate-400 mt-0.5">AI Result & Edit</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">相框编辑</div>
+            <div class="screen-label-en">Edit Frame</div>
           </div>
         </div>
-        <!-- Edit Voice (ready) -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.55s;">
-          <div class="phone-frame">
-            <iframe src="edit-voice.html" title="Edit Voice Screen" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.25s">
+          <div class="phone-wrap" tabindex="0" aria-label="AI 结果编辑 AI Result & Edit">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="edit-ai-result.html" title="AI Result Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">语音待录制</p>
-            <p class="text-xs text-slate-400 mt-0.5">Voice Ready</p>
-          </div>
-        </div>
-        <!-- Voice Recording -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.57s;">
-          <div class="phone-frame">
-            <iframe src="edit-voice-recording.html" title="Voice Recording Screen" loading="lazy"></iframe>
-          </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">录音中</p>
-            <p class="text-xs text-slate-400 mt-0.5">Recording</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">AI 结果编辑</div>
+            <div class="screen-label-en">AI Result &amp; Edit</div>
           </div>
         </div>
-        <!-- Voice Playback -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.59s;">
-          <div class="phone-frame">
-            <iframe src="edit-voice-playback.html" title="Voice Playback Screen" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.3s">
+          <div class="phone-wrap" tabindex="0" aria-label="语音待录制 Voice Ready">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="edit-voice.html" title="Edit Voice Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">录音回放</p>
-            <p class="text-xs text-slate-400 mt-0.5">Playback</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">语音待录制</div>
+            <div class="screen-label-en">Voice Ready</div>
           </div>
         </div>
-
+        <div class="screen-item reveal" style="transition-delay:0.35s">
+          <div class="phone-wrap" tabindex="0" aria-label="录音中 Recording">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="edit-voice-recording.html" title="Voice Recording Screen" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="screen-label">
+            <div class="screen-label-cn">录音中</div>
+            <div class="screen-label-en">Recording</div>
+          </div>
+        </div>
+        <div class="screen-item reveal" style="transition-delay:0.4s">
+          <div class="phone-wrap" tabindex="0" aria-label="录音回放 Playback">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="edit-voice-playback.html" title="Voice Playback Screen" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="screen-label">
+            <div class="screen-label-cn">录音回放</div>
+            <div class="screen-label-en">Playback</div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <div class="deco-divider reveal" aria-hidden="true">
+      <div class="line"></div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <div class="line"></div>
+    </div>
 
     <!-- Section 3: Save & Browse -->
-    <section class="mb-16">
-      <div class="flex items-center gap-3 mb-8 animate-in" style="animation-delay: 0.55s;">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-100 text-chronosnap font-bold text-sm">3</div>
-        <div>
-          <h3 class="text-lg font-bold text-slate-900">保存与管理</h3>
-          <p class="text-sm text-slate-400">Save & Browse</p>
+    <section class="flow-section">
+      <div class="section-header reveal">
+        <div class="section-num-ring"><span>3</span></div>
+        <div class="section-titles">
+          <h3>保存与管理</h3>
+          <p>Save &amp; Browse</p>
         </div>
-        <div class="flex-1 h-px bg-gradient-to-r from-slate-200 to-transparent ml-4"></div>
+        <div class="section-line"></div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
-        <!-- Success -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.6s;">
-          <div class="phone-frame">
-            <iframe src="success.html" title="Success Modal Screen" loading="lazy"></iframe>
+      <div class="screen-grid">
+        <div class="screen-item reveal" style="transition-delay:0.05s">
+          <div class="phone-wrap" tabindex="0" aria-label="保存成功 Success">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="success.html" title="Success Modal Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">保存成功</p>
-            <p class="text-xs text-slate-400 mt-0.5">Success Modal</p>
-          </div>
-        </div>
-        <!-- Calendar -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.65s;">
-          <div class="phone-frame">
-            <iframe src="calendar.html" title="Calendar Screen" loading="lazy"></iframe>
-          </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">日历页</p>
-            <p class="text-xs text-slate-400 mt-0.5">Calendar</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">保存成功</div>
+            <div class="screen-label-en">Success</div>
           </div>
         </div>
-        <!-- Calendar Place Filter 2 -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.68s;">
-          <div class="phone-frame">
-            <iframe src="calendar-place-filter-2.html" title="Calendar Place Filter" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.1s">
+          <div class="phone-wrap" tabindex="0" aria-label="日历页 Calendar">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="calendar.html" title="Calendar Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">地点筛选</p>
-            <p class="text-xs text-slate-400 mt-0.5">Place Filter</p>
-          </div>
-        </div>
-        <!-- Calendar Place Filter 1 -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.71s;">
-          <div class="phone-frame">
-            <iframe src="calendar-place-filter-1.html" title="Calendar Place Selected" loading="lazy"></iframe>
-          </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">地点已选</p>
-            <p class="text-xs text-slate-400 mt-0.5">Place Selected</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">日历页</div>
+            <div class="screen-label-en">Calendar</div>
           </div>
         </div>
-        <!-- Story Detail -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.7s;">
-          <div class="phone-frame">
-            <iframe src="story-detail.html" title="Story Detail Screen" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.15s">
+          <div class="phone-wrap" tabindex="0" aria-label="地点筛选 Place Filter">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="calendar-place-filter-2.html" title="Place Filter Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">故事详情</p>
-            <p class="text-xs text-slate-400 mt-0.5">Story Detail</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">地点筛选</div>
+            <div class="screen-label-en">Place Filter</div>
           </div>
         </div>
-        <!-- Profile -->
-        <div class="screen-card flex flex-col items-center animate-in" style="animation-delay: 0.75s;">
-          <div class="phone-frame">
-            <iframe src="profile.html" title="Profile Screen" loading="lazy"></iframe>
+        <div class="screen-item reveal" style="transition-delay:0.2s">
+          <div class="phone-wrap" tabindex="0" aria-label="地点已选 Place Selected">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="calendar-place-filter-1.html" title="Place Selected Screen" loading="lazy"></iframe>
+            </div>
           </div>
-          <div class="mt-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">个人中心</p>
-            <p class="text-xs text-slate-400 mt-0.5">Profile</p>
+          <div class="screen-label">
+            <div class="screen-label-cn">地点已选</div>
+            <div class="screen-label-en">Place Selected</div>
+          </div>
+        </div>
+        <div class="screen-item reveal" style="transition-delay:0.25s">
+          <div class="phone-wrap" tabindex="0" aria-label="故事详情 Story Detail">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="story-detail.html" title="Story Detail Screen" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="screen-label">
+            <div class="screen-label-cn">故事详情</div>
+            <div class="screen-label-en">Story Detail</div>
+          </div>
+        </div>
+        <div class="screen-item reveal" style="transition-delay:0.3s">
+          <div class="phone-wrap" tabindex="0" aria-label="个人中心 Profile">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="phone-frame">
+              <iframe src="profile.html" title="Profile Screen" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="screen-label">
+            <div class="screen-label-cn">个人中心</div>
+            <div class="screen-label-en">Profile</div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="mt-12 pt-8 border-t border-slate-100 text-center">
-      <p class="text-sm text-slate-400">
-        Chronosnap Prototype &middot; Designed in Figma &middot; Built with HTML + Tailwind CSS
-      </p>
-      <p class="text-xs text-slate-300 mt-2">iPhone 16 Pro Max (375 &times; 812pt) &middot; 16 Screens</p>
-    </footer>
 
   </main>
 
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-deco">
+      <div class="fl"></div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-faint)">
+        <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+        <circle cx="12" cy="13" r="3"/>
+      </svg>
+      <div class="fr"></div>
+    </div>
+    <div class="footer-tagline">"每一张照片，都在等一个故事"</div>
+    <p>Chronosnap Prototype &middot; Designed in Figma &middot; Built with HTML &amp; CSS</p>
+    <p class="footer-sub">iPhone 16 Pro Max (375 &times; 812pt) &middot; 16 Screens</p>
+  </footer>
+
+  <!-- Viewer modal -->
+  <div class="viewer-overlay" id="viewer" aria-hidden="true">
+    <button class="viewer-close" id="viewerClose" aria-label="Close">&times;</button>
+    <button class="viewer-nav prev" id="viewerPrev" aria-label="Previous screen">&#8249;</button>
+    <button class="viewer-nav next" id="viewerNext" aria-label="Next screen">&#8250;</button>
+    <div class="viewer-phone" id="viewerPhone">
+      <iframe id="viewerIframe" src="about:blank" title="Screen preview"></iframe>
+      <div class="viewer-hotspots" id="viewerHotspots"></div>
+    </div>
+    <div class="viewer-screen-name" id="viewerName"></div>
+    <div class="viewer-hint" id="viewerHint"></div>
+  </div>
+
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-          observer.unobserve(entry.target);
+  (function() {
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+    } else {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+    }
+
+    var screens = [
+      { src: 'landing.html',                cn: '欢迎页',     en: 'Landing' },
+      { src: 'signin.html',                 cn: '登录页',     en: 'Sign In' },
+      { src: 'camera.html',                 cn: '拍摄页',     en: 'Camera' },
+      { src: 'album.html',                  cn: '相册选择',   en: 'Album Picker' },
+      { src: 'edit-ai-generating.html',     cn: 'AI 生成中',  en: 'AI Generating' },
+      { src: 'edit-frame.html',             cn: '相框编辑',   en: 'Edit Frame' },
+      { src: 'edit-ai-result.html',         cn: 'AI 结果编辑', en: 'AI Result' },
+      { src: 'edit-voice.html',             cn: '语音待录制', en: 'Voice Ready' },
+      { src: 'edit-voice-recording.html',   cn: '录音中',     en: 'Recording' },
+      { src: 'edit-voice-playback.html',    cn: '录音回放',   en: 'Playback' },
+      { src: 'success.html',                cn: '保存成功',   en: 'Success' },
+      { src: 'calendar.html',               cn: '日历页',     en: 'Calendar' },
+      { src: 'calendar-place-filter-2.html',cn: '地点筛选',   en: 'Place Filter' },
+      { src: 'calendar-place-filter-1.html',cn: '地点已选',   en: 'Place Selected' },
+      { src: 'story-detail.html',           cn: '故事详情',   en: 'Story Detail' },
+      { src: 'profile.html',                cn: '个人中心',   en: 'Profile' }
+    ];
+
+    var hotspots = {
+      'landing.html': [
+        { top: 88, left: 7, w: 86, h: 7.5, target: 'signin.html', label: 'Get Started' }
+      ],
+      'signin.html': [
+        { top: 54, left: 6, w: 88, h: 7, target: 'camera.html', label: 'Sign In' }
+      ],
+      'camera.html': [
+        { top: 83, left: 4, w: 15, h: 8, target: 'album.html', label: 'Album' }
+      ],
+      'album.html': [
+        { top: 30, left: 1, w: 24, h: 11, target: 'edit-ai-generating.html', label: 'Select photo' }
+      ],
+      'edit-ai-generating.html': [
+        { top: 43, left: 20, w: 40, h: 12, target: 'edit-frame.html', label: 'Continue' }
+      ],
+      'edit-frame.html': [
+        { top: 49, left: 5, w: 80, h: 5, target: 'edit-ai-result.html', label: 'AI Caption' }
+      ],
+      'edit-ai-result.html': [
+        { top: 63, left: 55, w: 30, h: 5, target: 'edit-voice.html', label: 'Voice' }
+      ],
+      'edit-voice.html': [
+        { top: 70, left: 25, w: 50, h: 14, target: 'edit-voice-recording.html', label: 'Record' }
+      ],
+      'edit-voice-recording.html': [
+        { top: 70, left: 25, w: 50, h: 14, target: 'edit-voice-playback.html', label: 'Stop' }
+      ],
+      'edit-voice-playback.html': [
+        { top: 5.4, left: 76, w: 22, h: 6, target: 'success.html', label: 'Save' }
+      ],
+      'success.html': [
+        { top: 58, left: 51, w: 38, h: 6, target: 'calendar.html', label: 'View Calendar' },
+        { top: 58, left: 11, w: 38, h: 6, target: 'camera.html', label: 'Capture New' }
+      ],
+      'calendar.html': [
+        { top: 12, left: 42, w: 22, h: 4.5, target: 'calendar-place-filter-2.html', label: 'Place Filter' }
+      ],
+      'calendar-place-filter-2.html': [
+        { top: 26, left: 5, w: 85, h: 7, target: 'calendar-place-filter-1.html', label: 'Select Place' }
+      ],
+      'calendar-place-filter-1.html': [
+        { top: 72, left: 68, w: 14, h: 7, target: 'story-detail.html', label: 'View Story' }
+      ],
+      'story-detail.html': [
+        { top: 91, left: 72, w: 20, h: 6, target: 'profile.html', label: 'Profile' }
+      ],
+      'profile.html': []
+    };
+
+    var overlay = document.getElementById('viewer');
+    var iframe = document.getElementById('viewerIframe');
+    var hotspotsEl = document.getElementById('viewerHotspots');
+    var nameEl = document.getElementById('viewerName');
+    var hintEl = document.getElementById('viewerHint');
+    var closeBtn = document.getElementById('viewerClose');
+    var prevBtn = document.getElementById('viewerPrev');
+    var nextBtn = document.getElementById('viewerNext');
+    var currentIdx = 0;
+    var history = [];
+
+    function findIdx(src) {
+      for (var i = 0; i < screens.length; i++) { if (screens[i].src === src) return i; }
+      return -1;
+    }
+
+    function renderHotspots(src) {
+      hotspotsEl.innerHTML = '';
+      var spots = hotspots[src] || [];
+      if (spots.length === 0) {
+        hintEl.textContent = '';
+        return;
+      }
+      hintEl.textContent = '';
+      spots.forEach(function(s) {
+        var div = document.createElement('div');
+        div.className = 'hotspot';
+        div.style.top = s.top + '%';
+        div.style.left = s.left + '%';
+        div.style.width = s.w + '%';
+        div.style.height = s.h + '%';
+        div.title = s.label;
+        div.setAttribute('role', 'button');
+        div.setAttribute('aria-label', s.label + ' → next screen');
+        var dot = document.createElement('div');
+        dot.className = 'hotspot-pulse';
+        div.appendChild(dot);
+        div.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navigateTo(s.target);
+        });
+        hotspotsEl.appendChild(div);
+      });
+    }
+
+    function showScreen(idx, pushHistory) {
+      if (idx < 0 || idx >= screens.length) return;
+      currentIdx = idx;
+      var scr = screens[idx];
+      iframe.src = scr.src;
+      nameEl.textContent = scr.cn + '  ·  ' + scr.en + '  (' + (idx + 1) + '/' + screens.length + ')';
+      renderHotspots(scr.src);
+      prevBtn.disabled = (idx === 0);
+      nextBtn.disabled = (idx === screens.length - 1);
+      if (pushHistory !== false) history.push(idx);
+    }
+
+    function navigateTo(src) {
+      var idx = findIdx(src);
+      if (idx >= 0) showScreen(idx, true);
+    }
+
+    function calcScale() {
+      var pad = 60;
+      var sh = (window.innerHeight - pad) / 880;
+      var sw = (window.innerWidth - pad) / 430;
+      var s = Math.min(sh, sw, 1);
+      document.getElementById('viewerPhone').style.setProperty('--viewer-scale', s);
+    }
+
+    function openViewer(src) {
+      var idx = findIdx(src);
+      if (idx < 0) idx = 0;
+      history = [];
+      calcScale();
+      showScreen(idx, true);
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    window.addEventListener('resize', function() {
+      if (overlay.classList.contains('open')) calcScale();
+    });
+
+    function closeViewer() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      setTimeout(function() { iframe.src = 'about:blank'; }, 350);
+    }
+
+    closeBtn.addEventListener('click', closeViewer);
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeViewer();
+    });
+    prevBtn.addEventListener('click', function() { showScreen(currentIdx - 1); });
+    nextBtn.addEventListener('click', function() { showScreen(currentIdx + 1); });
+
+    document.addEventListener('keydown', function(e) {
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeViewer();
+      if (e.key === 'ArrowLeft') showScreen(currentIdx - 1);
+      if (e.key === 'ArrowRight') showScreen(currentIdx + 1);
+    });
+
+    document.querySelectorAll('.phone-wrap[tabindex]').forEach(function(wrap) {
+      var iframeEl = wrap.querySelector('iframe');
+      if (!iframeEl) return;
+      var src = iframeEl.getAttribute('src');
+
+      wrap.addEventListener('click', function(e) {
+        e.preventDefault();
+        openViewer(src);
+      });
+      wrap.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openViewer(src);
         }
       });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.animate-in').forEach(el => {
-      el.style.animationPlayState = 'paused';
-      observer.observe(el);
     });
+  })();
   </script>
+
 </body>
 </html>

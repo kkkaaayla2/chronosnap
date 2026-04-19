@@ -1,61 +1,264 @@
-/**index.less**/
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: #FAFAFA;
 }
-.scrollarea {
+
+.page {
   flex: 1;
   overflow-y: hidden;
 }
 
-.userinfo {
+/* ---- Header band + Avatar ---- */
+.header-band {
+  position: relative;
+  padding-bottom: 16rpx;
+}
+
+.gradient-bg {
+  height: 160rpx;
+  background: linear-gradient(135deg, #FFD6C0, #FFBFA0, #FFA882);
+}
+
+.avatar-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #aaa;
-  width: 80%;
-}
-
-.userinfo-avatar {
-  overflow: hidden;
-  width: 128rpx;
-  height: 128rpx;
-  margin: 20rpx;
-  border-radius: 50%;
-}
-
-.usermotto {
-  margin-top: 200px;
-}
-.avatar-wrapper {
-  padding: 0;
-  width: 56px !important;
-  border-radius: 8px;
-  margin-top: 40px;
-  margin-bottom: 40px;
+  margin-top: -96rpx;
+  padding: 0 40rpx;
 }
 
 .avatar {
-  display: block;
-  width: 56px;
-  height: 56px;
+  width: 192rpx;
+  height: 192rpx;
+  border-radius: 50%;
+  border: 8rpx solid #fff;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
 }
 
-.nickname-wrapper {
+.user-name {
+  margin-top: 24rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #171717;
+}
+
+.user-email {
+  margin-top: 4rpx;
+  font-size: 28rpx;
+  color: #737373;
+}
+
+/* ---- Content area ---- */
+.content {
+  padding: 0 32rpx 24rpx;
+}
+
+/* ---- Card base ---- */
+.card {
+  background: #fff;
+  border-radius: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+}
+
+/* ---- Stats Card ---- */
+.stats-card {
+  padding: 32rpx;
+}
+
+.stats-grid {
   display: flex;
-  width: 100%;
-  padding: 16px;
-  box-sizing: border-box;
-  border-top: .5px solid rgba(0, 0, 0, 0.1);
-  border-bottom: .5px solid rgba(0, 0, 0, 0.1);
-  color: black;
+  align-items: center;
 }
 
-.nickname-label {
-  width: 105px;
-}
-
-.nickname-input {
+.stat-item {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 72rpx;
+  background-color: #f5f5f5;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #171717;
+}
+
+.stat-label {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #a3a3a3;
+  letter-spacing: 1rpx;
+}
+
+.stat-desc {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #525252;
+}
+
+/* ---- Emotions Card ---- */
+.emotions-card {
+  padding: 32rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #171717;
+  margin-bottom: 32rpx;
+}
+
+.emotion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.emotion-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.emotion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.emotion-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #262626;
+}
+
+.emotion-count {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #737373;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 16rpx;
+  border-radius: 8rpx;
+  background-color: #f5f5f5;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.progress-fill-0 {
+  background: linear-gradient(to right, #FFB347, #FF6B35);
+}
+
+.progress-fill-1 {
+  background-color: rgba(244, 132, 95, 0.85);
+}
+
+.progress-fill-2 {
+  background-color: rgba(244, 132, 95, 0.70);
+}
+
+/* ---- Menu Card ---- */
+.menu-card {
+  overflow: hidden;
+}
+
+.menu-title {
+  display: block;
+  padding: 32rpx 32rpx 16rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #a3a3a3;
+  letter-spacing: 2rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.menu-item:active {
+  background-color: #FAFAFA;
+}
+
+.menu-item-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #262626;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #d4d4d4;
+  font-weight: 300;
+}
+
+/* ---- Tab Bar ---- */
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  height: 112rpx;
+  background: #fff;
+  border-top: 1rpx solid rgba(229, 229, 229, 0.9);
+  flex-shrink: 0;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  position: relative;
+  color: #a3a3a3;
+}
+
+.tab-icon {
+  font-size: 36rpx;
+  line-height: 1.2;
+}
+
+.tab-label {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.tab-active {
+  color: #F4845F;
+}
+
+.tab-active .tab-label {
+  color: #F4845F;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 12rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64rpx;
+  height: 4rpx;
+  border-radius: 4rpx;
+  background-color: #F4845F;
 }
